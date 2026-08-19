@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: m2-livebirth-calculator
+    runtime: docker
+    healthCheckPath: /health
+    plan: free

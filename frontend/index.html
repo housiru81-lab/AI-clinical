@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Clinical research calculator for individualized 18-month cumulative live birth prediction." />
+    <title>Preconception Fat-Loss Live Birth Prediction Calculator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">CLINICAL RESEARCH CALCULATOR</p>
+          <h1>Preconception Fat-Loss Live Birth Prediction Calculator</h1>
+          <p class="lede">Individualized prediction of 18-month cumulative live birth probability after preconception weight-loss intervention</p>
+        </div>
+        <div class="model-chip" aria-label="Model information"><span>Final model</span><strong>M2_FINAL</strong></div>
+      </header>
+
+      <section class="calculator-grid" aria-label="Clinical prediction calculator">
+        <form class="input-card" id="calculator-form">
+          <div class="card-heading">
+            <p class="section-kicker">INPUTS</p>
+            <h2>Patient Characteristics</h2>
+            <p>Enter all values exactly as measured. Values are sent unchanged to the prediction service.</p>
+          </div>
+
+          <div class="form-grid">
+            <label for="age"><span>Age</span><small>years</small><input id="age" type="number" placeholder="e.g., 32.5" step="0.1" inputmode="decimal" required /></label>
+            <label for="amh"><span>AMH</span><small>ng/mL</small><input id="amh" type="number" placeholder="e.g., 3.8" step="0.01" inputmode="decimal" required /></label>
+            <label for="duration"><span>Infertility duration</span><small>months</small><input id="duration" type="number" placeholder="e.g., 4" step="0.1" inputmode="decimal" required /></label>
+            <label for="waist"><span>Baseline waist circumference</span><small>cm</small><input id="waist" type="number" placeholder="e.g., 93.2" step="0.1" inputmode="decimal" required /></label>
+          </div>
+
+          <label class="fat-loss-field" for="fat-loss">
+            <span>Fat loss (%)</span>
+            <small>Difference between baseline and post-intervention body fat percentage.</small>
+            <input id="fat-loss" type="number" placeholder="e.g., 6" step="0.1" inputmode="decimal" required />
+            <span class="fat-loss-example">Baseline body fat: 40% · Post-intervention body fat: 34% · Fat loss: 6%</span>
+            <span class="fat-loss-note">Fat loss is entered in percentage points.</span>
+          </label>
+
+          <button id="calculate-button" type="submit"><span>Calculate prediction</span><span aria-hidden="true">→</span></button>
+          <p class="calculation-status" id="calculation-status" role="status">Enter all five values to calculate a prediction.</p>
+        </form>
+
+        <section class="result-card" aria-live="polite" aria-labelledby="result-title">
+          <p class="section-kicker">ESTIMATED PROBABILITY</p>
+          <h2 id="result-title">Estimated 18-month cumulative live birth probability</h2>
+          <div class="probability" id="probability">—</div>
+          <p class="result-label" id="result-label">Individualized model estimate</p>
+          <div class="api-warning" id="api-warning" role="alert" hidden></div>
+
+          <div class="result-divider"></div>
+          <dl class="model-summary">
+            <div><dt>Model</dt><dd id="model-name">M2_FINAL</dd></div>
+          </dl>
+          <div class="input-summary" id="input-summary" hidden>
+            <p class="summary-heading">Current inputs</p>
+            <dl id="input-summary-values"></dl>
+          </div>
+
+          <details class="variation-section" id="variation-section" hidden>
+            <summary>Variation across multiply-imputed model fits <span aria-hidden="true">+</span></summary>
+            <p id="variation-values"></p>
+            <p class="variation-note">This reflects variation across the 20 fitted models and is not a confidence interval.</p>
+          </details>
+        </section>
+      </section>
+
+      <section class="chart-section" aria-labelledby="chart-title">
+        <div class="chart-heading">
+          <p class="section-kicker">RESPONSE PROFILE</p>
+          <h2 id="chart-title">Predicted live birth probability across achieved fat loss levels</h2>
+          <p>Model-based predictions for the current patient profile</p>
+        </div>
+        <div class="chart-panel">
+          <canvas id="response-chart" width="1060" height="480" aria-label="Predicted live birth probability across achieved fat loss levels"></canvas>
+          <div class="chart-tooltip" id="chart-tooltip" role="status" hidden></div>
+          <p class="chart-note" id="chart-note">Calculate a prediction to generate the patient-specific response curve. These are model-based predictions and should not be interpreted as causal treatment effects.</p>
+        </div>
+      </section>
+
+      <section class="information-grid">
+        <details class="about-card">
+          <summary>About this model <span aria-hidden="true">+</span></summary>
+          <div>
+            <p>This calculator estimates the probability of cumulative live birth within 18 months using an internally validated clinical prediction model developed in 268 women undergoing fertility treatment.</p>
+            <p>The final model includes age, AMH, infertility duration, baseline waist circumference, and achieved fat loss.</p>
+            <p>Predictions are generated using predictive averaging across 20 ridge logistic regression models derived from multiply imputed datasets.</p>
+          </div>
+        </details>
+
+        <section class="performance-card" aria-labelledby="performance-title">
+          <p class="section-kicker">INTERNAL VALIDATION</p>
+          <h2 id="performance-title">Internal validation performance</h2>
+          <p class="performance-caption">Performance estimates are based on bootstrap internal validation.</p>
+          <dl class="performance-grid">
+            <div><dt>Optimism-corrected AUC</dt><dd>0.647</dd></div>
+            <div><dt>Brier score</dt><dd>0.235</dd></div>
+            <div><dt>Log loss</dt><dd>0.662</dd></div>
+            <div><dt>Median test calibration slope</dt><dd>1.321</dd></div>
+          </dl>
+        </section>
+      </section>
+
+      <aside class="limitations-box">
+        <div class="note-mark" aria-hidden="true">i</div>
+        <div>
+          <h2>Important limitations</h2>
+          <ul>
+            <li>Developed from a single-center cohort.</li>
+            <li>Internal validation has been completed; external validation is still required.</li>
+            <li>Predictions are intended for research and clinical counseling support.</li>
+            <li>The model does not estimate the causal effect of fat loss on live birth.</li>
+          </ul>
+        </div>
+      </aside>
+
+      <footer class="release-footer">
+        <span>Calculator version 1.0.0</span>
+        <span>Model: M2_FINAL</span>
+        <span>Status: Internally validated; external validation pending</span>
+      </footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

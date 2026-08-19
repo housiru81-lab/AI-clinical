@@ -1,0 +1,2 @@
+# No third-party Python packages are required.
+# The production web service uses only the Python 3 standard library.
